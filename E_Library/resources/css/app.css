@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   E-LIBRARY — Classic Library Theme
+   ============================================ */
+
+@layer base {
+    /* --- Root Custom Properties --- */
+    :root {
+        --library-navy: #0D1B2A;
+        --library-dark: #1B2838;
+        --library-mid: #243447;
+        --library-cream: #F5F1E6;
+        --library-parchment: #EDE8D8;
+        --library-gold: #C9A94E;
+        --library-gold-light: #D4B95E;
+        --library-brown: #8B7355;
+        --library-text: #2C2419;
+    }
+
+    /* --- Smooth Scrolling + Custom Scrollbar --- */
+    html {
+        scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: var(--library-cream);
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: var(--library-brown);
+        border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background: var(--library-gold);
+    }
+
+    /* --- Global Body --- */
+    body {
+        color: var(--library-text);
+        background-color: var(--library-cream);
+    }
+
+    /* --- Global Link Transitions --- */
+    a {
+        transition: color 0.3s ease, border-color 0.3s ease;
+    }
+
+    /* --- Better Placeholder Styling --- */
+    input::placeholder,
+    textarea::placeholder {
+        color: var(--library-brown);
+        opacity: 0.6;
+    }
+}
+
+@layer components {
+    /* --- Parchment Background Texture --- */
+    .bg-parchment {
+        background-color: var(--library-cream);
+        background-image:
+            radial-gradient(ellipse at 20% 50%, rgba(201, 169, 78, 0.03) 0%, transparent 50%),
+            radial-gradient(ellipse at 80% 20%, rgba(139, 115, 85, 0.03) 0%, transparent 50%),
+            radial-gradient(ellipse at 50% 80%, rgba(201, 169, 78, 0.02) 0%, transparent 50%);
+    }
+
+    /* --- Decorative Gold Separator --- */
+    .gold-separator {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 1.5rem 0;
+    }
+
+    .gold-separator::before,
+    .gold-separator::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, var(--library-gold), transparent);
+    }
+
+    /* --- Library Card Style --- */
+    .library-card {
+        background-color: var(--library-cream);
+        border: 1px solid rgba(139, 115, 85, 0.15);
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 16px rgba(44, 36, 25, 0.08);
+        transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+
+    .library-card:hover {
+        box-shadow: 0 8px 30px rgba(44, 36, 25, 0.12);
+    }
+
+    /* --- Library Table --- */
+    .library-table {
+        width: 100%;
+        text-align: left;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .library-table thead {
+        background-color: var(--library-navy);
+    }
+
+    .library-table thead th {
+        padding: 0.875rem 1rem;
+        font-family: 'Playfair Display', serif;
+        font-weight: 600;
+        font-size: 0.8125rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--library-cream);
+        border-bottom: 2px solid var(--library-gold);
+    }
+
+    .library-table tbody tr {
+        border-bottom: 1px solid rgba(139, 115, 85, 0.1);
+        transition: background-color 0.2s ease;
+    }
+
+    .library-table tbody tr:hover {
+        background-color: rgba(201, 169, 78, 0.05);
+    }
+
+    .library-table tbody td {
+        padding: 0.875rem 1rem;
+        color: var(--library-text);
+    }
+
+    /* --- Library Badge --- */
+    .badge-available {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border-radius: 9999px;
+        background-color: rgba(45, 106, 90, 0.1);
+        color: #2D6A5A;
+        border: 1px solid rgba(45, 106, 90, 0.2);
+    }
+
+    .badge-unavailable {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border-radius: 9999px;
+        background-color: rgba(139, 34, 82, 0.1);
+        color: #8B2252;
+        border: 1px solid rgba(139, 34, 82, 0.2);
+    }
+
+    .badge-warning {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border-radius: 9999px;
+        background-color: rgba(201, 169, 78, 0.15);
+        color: #96791A;
+        border: 1px solid rgba(201, 169, 78, 0.3);
+    }
+
+    .badge-success {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        border-radius: 9999px;
+        background-color: rgba(45, 106, 90, 0.1);
+        color: #2D6A5A;
+        border: 1px solid rgba(45, 106, 90, 0.2);
+    }
+
+    /* --- Library Modal Overlay --- */
+    .library-modal-overlay {
+        background-color: rgba(13, 27, 42, 0.75);
+        backdrop-filter: blur(4px);
+    }
+
+    /* --- Gold Focus Ring --- */
+    .gold-focus:focus {
+        outline: none;
+        border-color: var(--library-gold);
+        box-shadow: 0 0 0 3px rgba(201, 169, 78, 0.2);
+    }
+
+    /* --- Stat Card Left Accent --- */
+    .stat-card-gold {
+        border-left: 4px solid var(--library-gold);
+    }
+
+    .stat-card-teal {
+        border-left: 4px solid #2D6A5A;
+    }
+
+    .stat-card-amber {
+        border-left: 4px solid #B8860B;
+    }
+
+    /* --- Elegant Button Hover --- */
+    .btn-library {
+        transition: all 0.3s ease;
+    }
+
+    .btn-library:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(13, 27, 42, 0.2);
+    }
+
+    .btn-library:active {
+        transform: translateY(0);
+    }
+
+    /* --- Page Heading Bar --- */
+    .page-heading {
+        background: linear-gradient(135deg, var(--library-navy) 0%, var(--library-dark) 100%);
+        border-bottom: 2px solid var(--library-gold);
+    }
+}
+
+/* --- Pagination Styling Override --- */
+nav[role="navigation"] .relative.inline-flex {
+    font-family: 'Playfair Display', serif;
+}
+
+/* --- Livewire loading state --- */
+[wire\:loading] {
+    opacity: 0.6;
+    transition: opacity 0.2s ease;
+}
